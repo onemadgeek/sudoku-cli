@@ -2,7 +2,7 @@ import random
 
 from sudoku.board import Board, COL_LABELS, ROW_LABELS
 from sudoku.parser import parse_command
-from sudoku.validator import SudokuValidator
+from sudoku.validator import check_board
 
 PROMPT = "Enter command (e.g., A3 4, C5 clear, hint, check, quit):"
 
@@ -11,7 +11,6 @@ class SudokuGame:
     def __init__(self, puzzle):
         self.puzzle = puzzle
         self.board = Board.from_puzzle(puzzle)
-        self.validator = SudokuValidator()
 
     def run(self):
         print("Welcome to Sudoku!\n")
@@ -57,7 +56,7 @@ class SudokuGame:
                 return True
 
     def _check(self):
-        msgs = self.validator.check_board(self.board)
+        msgs = check_board(self.board)
         if not msgs:
             print("No rule violations detected.")
             return
