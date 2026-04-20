@@ -1,5 +1,3 @@
-import random
-
 import pytest
 
 from sudoku.puzzles import PUZZLES, random_puzzle
@@ -49,7 +47,3 @@ def test_givens_match_solution(p):
 
 def test_random_picks_from_library():
     assert random_puzzle() in PUZZLES
-
-
-def test_seeded_pick_is_deterministic():
-    assert random_puzzle(random.Random(42)) is random_puzzle(random.Random(42))

@@ -61,8 +61,11 @@ class SudokuGame:
         if not msgs:
             print("No rule violations detected.")
             return
-        for m in dict.fromkeys(msgs):
-            print(m)
+        seen = set()
+        for m in msgs:
+            if m not in seen:
+                print(m)
+                seen.add(m)
 
     def _hint(self):
         empty = [

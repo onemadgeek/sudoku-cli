@@ -26,10 +26,7 @@ def parse_command(text):
 
     parts = raw.split()
     if len(parts) != 2:
-        return ParsedCommand(
-            "invalid",
-            error='Use "B3 7", "C5 clear", "hint", "check", or "quit".',
-        )
+        return ParsedCommand("invalid", error="Invalid command.")
 
     coord = _parse_coord(parts[0])
     if coord is None:

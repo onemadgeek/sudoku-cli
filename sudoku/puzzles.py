@@ -84,5 +84,5 @@ PUZZLES = (
 )
 
 
-def random_puzzle(rng=None):
-    return (rng or random).choice(PUZZLES)
+def random_puzzle():
+    return random.choice(PUZZLES)

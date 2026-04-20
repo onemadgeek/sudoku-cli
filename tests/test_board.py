@@ -37,5 +37,4 @@ def test_fill_with_solution():
         r, c = divmod(i, 9)
         if b.is_editable(r, c):
             b.place(r, c, int(ch))
-    assert b.is_complete()
     assert b.matches_solution(PUZZLE.solution)

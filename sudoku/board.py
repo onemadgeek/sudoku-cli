@@ -39,9 +39,6 @@ class Board:
     def col_values(self, c):
         return [self.values[r * 9 + c] for r in range(9)]
 
-    def is_complete(self):
-        return all(v != 0 for v in self.values)
-
     def matches_solution(self, solution):
         return "".join(str(v) for v in self.values) == solution
 
